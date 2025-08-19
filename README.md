@@ -109,18 +109,6 @@ CREATE TABLE IF NOT EXISTS usuarios (
 );
 ```
 
-### Usuário de desenvolvimento (opcional)
-Crie um usuário com senha **BCrypt** (ex.: `rod / 123456`). Dica rápida com `CommandLineRunner`:
-
-```java
-@Bean
-CommandLineRunner seed(UsuarioRepository repo, PasswordEncoder enc) {
-  return args -> repo.findByLogin("rod").orElseGet(() ->
-    repo.save(new Usuario("rod", enc.encode("123456"), Role.ROLE_USER))
-  );
-}
-```
-
 ## 🔐 Autenticação (JWT)
 
 Fluxo:
@@ -180,47 +168,6 @@ Body:
   "status": "RESOLVIDO"
 }
 ```
-
-### Remover
-```
-DELETE /topicos/{id}
-```
-
----
-
-## 🧪 Exemplos (curl)
-
-Listar:
-```bash
-curl -X GET http://localhost:8080/topicos   -H "Authorization: Bearer $TOKEN"
-```
-
-Criar:
-```bash
-curl -X POST http://localhost:8080/topicos   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{"titulo":"Exemplo","mensagem":"Primeiro topico","autor":"Rodrigo","curso":"Spring Boot"}'
-```
-
-Atualizar:
-```bash
-curl -X PUT http://localhost:8080/topicos/1   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{"titulo":"Exemplo (editado)","mensagem":"Atualizado","autor":"Rodrigo","curso":"Spring Boot","status":"RESOLVIDO"}'
-```
-
-Deletar:
-```bash
-curl -X DELETE http://localhost:8080/topicos/1   -H "Authorization: Bearer $TOKEN"
-```
-
----
-
-## 🧰 Insomnia
-
-1. Importe o arquivo **insomnia_crud_forum.json** (anexo neste chat).
-2. Configure o ambiente:
-   - `baseUrl` = `http://localhost:8080`
-   - `token` = cole o token retornado pelo login
-3. Use as requisições já prontas.
-
----
 
 ## 🩺 Troubleshooting
 
