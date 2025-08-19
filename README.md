@@ -121,24 +121,6 @@ CommandLineRunner seed(UsuarioRepository repo, PasswordEncoder enc) {
 }
 ```
 
----
-
-## ▶️ Rodando o projeto
-
-```bash
-# clonar, abrir no IntelliJ/VSCode, configurar JDK 21
-
-# rodar com maven wrapper
-./mvnw spring-boot:run
-
-# ou
-mvn spring-boot:run
-```
-
-App padrão: `http://localhost:8080`
-
----
-
 ## 🔐 Autenticação (JWT)
 
 Fluxo:
